@@ -14,13 +14,13 @@ loop:
     vsetvli x0, x0, e32, m8, tu, ma 
     vadd.vv v8, v8, v16 
 
-    sh2add a0, a0, t0
+    sh2add a0, t0, a0
     sub a1, a1, t0 
     bnez a1, loop     
     
     vsetvli t0, x0, e32, m8, tu, ma
     vmv.s.x v0, x0
-    vredsum.vs v0, v0, v8
+    vredsum.vs v0, v8, v0
     vmv.x.s a0, v0
 
     ret
